@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家具组装指南 · VITBJÖRN 与 BEKVÄM</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><span>组装指南</span>
+<button class="switch" id="cab" aria-pressed="true" aria-label="维特比约抽屉柜"><img alt=""><strong>VITBJÖRN</strong><small>抽屉柜</small></button>
+<button class="switch" id="stool" aria-pressed="false" aria-label="贝卡姆踏脚凳"><img alt=""><strong>BEKVÄM</strong><small>踏脚凳</small></button></div>
+<div class="tools"><a id="manual" target="_blank" rel="noopener" aria-label="打开宜家原版说明书" href="https://resources.ikea.cn/cn/zh/assembly_instructions/bekvaem-bei-qia-mu-ta-jiao-deng-bai-yang__AA-323406-9-2.pdf"><i data-i="book"></i>原版说明书</a><button id="full" aria-label="全屏展示"><i data-i="expand"></i><span>全屏展示</span></button></div>
+</header>
+<div class="workspace">
+<div class="stage">
+<div class="controls">
+<div class="modes"><button id="three" aria-pressed="true"><i data-i="box"></i>3D 模型</button><button id="drawing" aria-pressed="false"><i data-i="file"></i>说明书原图</button></div>
+<span hidden id="counter" aria-live="polite"></span><button hidden id="kitRun"></button><button class="explode" id="explode" aria-pressed="false"><i data-i="layers"></i>拆分查看</button>
+</div>
+<div id="supplement" hidden><button id="currentPic">当前原图</button><button data-page="47">安全警告</button><button data-page="48">工具准备</button><button data-page="46">抽屉方向</button></div>
+<div id="mat" class="kit" hidden></div><div class="visual">
+<canvas id="model" role="img" aria-label="可旋转的踏脚凳三维示意图"></canvas>
+<img hidden id="paper" alt="当前步骤的宜家原版示意图">
+</div>
+<div id="gap-detail" hidden>
+<svg viewBox="0 0 110 78" stroke-width="1.5" stroke-linejoin="round" stroke="#6d573c" fill="none" aria-hidden="true">
+<path d="M67 7h31v64H67z" fill="#f2d6ad"/>
+<path d="M74 7v64m14-64v64m-7-28v27m12-58v37" stroke="#d7b98f" stroke-width="1"/>
+<path d="M67 31h31v15H67" fill="#d2ab7b" stroke="none"/>
+<g id="screw-move" stroke="#344961">
+<path d="M37 33h38v11H37" fill="#bcc9d5"/>
+<path d="M34 18h6v41h-6q-7-1-7-20t7-21Z" fill="#97b0c7"/>
+<ellipse cx="33" cy="38.5" rx="7" ry="20.5" fill="#d8e3ef"/><path d="M30 35l3-4 3 4v7l-3 4-3-4Z" fill="#394b61"/>
+</g>
+<path id="distance" stroke="#0757c2" stroke-width="2" d="M42 54h22m-17-4-5 4 5 4m12-8 5 4-5 4"/>
+</svg>
+<span></span>
+</div>
+<div class="overlay">
+<div class="movement"><i data-i="orbit"></i><span id="hint">拖动旋转 · 滚轮缩放</span></div>
+<div class="viewtools">
+<button id="minus" aria-label="缩小" title="缩小"><i data-i="minus"></i></button>
+<button id="plus" aria-label="放大" title="放大"><i data-i="plus"></i></button>
+<button id="reset" aria-label="还原视角" title="还原视角"><i data-i="reset"></i></button>
+</div>
+</div>
+<div class="player">
+<button class="play" id="play" aria-label="播放本步"><i data-i="play"></i></button>
+<label for="scrub" id="label">拆分预览</label>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="动画进度">
+<button class="square" id="replay" aria-label="重播本步" title="重播本步"><i data-i="replay"></i></button>
+<span class="divider"></span>
+<button id="auto" aria-pressed="false"><i data-i="sequence"></i>连续播放</button>
+</div>
+</div>
+<aside>
+<div aria-live="polite"><div class="eyebrow" id="stepNum"></div><h1 id="title"></h1><p id="desc"></p></div>
+<div id="route" hidden><button id="shortwall">短边靠墙</button><button id="longwall">长边靠墙</button></div>
+<section class="parts"><h2 id="partsTitle">配件清单</h2><div id="list"></div></section>
+<div class="note" hidden><i data-i="light"></i><span id="tip"></span></div>
+<div class="actions"><button id="prev"><i data-i="left"></i>上一步</button><button id="next" class="primary">开始组装<i data-i="right"></i></button></div>
+</aside>
+</div>
+<div class="sectionTitle"><h2 id="timelineTitle">组装章节</h2><select id="jump" aria-label="跳到指定步骤"></select><span>← → 切换步骤　·　空格键播放或暂停</span></div>
+<nav id="strip" aria-label="组装步骤"></nav>
+<footer><span>三维示意仅供对照，实际装配请以宜家说明书为准。</span><a target="_blank" rel="noopener" href="https://www.ikea.cn/cn/zh/p/bekvaem-bei-qia-mu-ta-jiao-deng-bai-yang-50225592/">宜家商品页 · 502.255.92 <i data-i="external"></i></a></footer>
+</main>
+<script>/*JS*/</script>
+</body></html>
